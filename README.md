@@ -1,74 +1,169 @@
-# Wave Beats Lab
+# 🌊 Wave Beats Lab
 
-An interactive physics simulator built with **HTML, CSS, JavaScript, and HTML5 Canvas** to visualize **wave superposition** and **beating** for a *Vibrations and Waves* engineering course at Ain Shams University.
+An interactive physics simulation that visualizes **wave superposition and beats** through real-time graphs, adjustable frequencies, and audio playback.
 
----
+Developed as an educational project under the supervision of **Dr. Salwa Eltaweel**, Faculty of Engineering, Ain Shams University.
 
-## Overview
+## 📸 Project Preview
 
-When two waves with slightly different frequencies travel through the same medium and overlap, their displacements add together according to the **superposition principle**. Instead of a constant amplitude, the resulting wave swells and fades periodically at the **beat frequency** $|f_1 - f_2|$.
+![Wave Beats Lab](assets/screenshot.png)
 
-This web application lets you adjust wave frequencies and propagation speed in real time, inspect individual spatial waveforms alongside their combined time-domain interference pattern, and hear the resulting acoustic beat[cite: 1].
+## 🎯 About the Project
 
----
+Wave Beats Lab is an interactive educational tool designed to help students understand the physics of **superposition of sinusoidal waves and the phenomenon of beats**.
 
-## Features
+By adjusting the frequencies of two travelling waves, users can observe how their superposition produces constructive and destructive interference over time.
 
-- **Interactive Wave Controls**
-  - Adjust **Wave 1 frequency ($f_1$)** and **Wave 2 frequency ($f_2$)** in $\text{Hz}$ via synced sliders and numeric inputs[cite: 1].
-  - Adjust **Wave speed ($v$)** in $\text{m/s}$ to see how wavelengths scale dynamically[cite: 1].
-  - **Pause / Resume** animation playback at any moment[cite: 1].
-- **Real-Time Calculated Metrics**
-  - Displays live values for **Beat frequency** ($f_{\text{beat}}$), **Beat period** ($T_{\text{beat}}$), **Average (carrier) frequency** ($f_{\text{avg}}$), and individual **wavelengths** ($\lambda_1, \lambda_2$)[cite: 1].
-- **Multi-Graph HTML5 Canvas Visualization**
-  - **Wave 1 ($y$ vs. $x$):** Plots 4 wavelengths of the first traveling wave across position[cite: 1].
-  - **Wave 2 ($y$ vs. $x$):** Plots 4 wavelengths of the second traveling wave across position[cite: 1].
-  - **Superposition at $x = 0$ ($y$ vs. $t$):** Plots the combined wave $y_1 + y_2$ over a 1-second window with a dashed **beat envelope** curve so you can directly count envelope peaks[cite: 1].
-- **Web Audio API Sound Synthesis**
-  - Click **Play sound** to listen to the beat phenomenon[cite: 1].
-  - When chosen frequencies are too low to be audible on standard speakers, the simulator automatically shifts the tones into an audible range (e.g., around $440\text{ Hz}$) while preserving the exact $|f_1 - f_2|$ difference so you hear the identical beat rate[cite: 1].
-- **Built-in Mathematical Breakdown**
-  - Includes a step-by-step derivation of the trigonometric sum-to-product identity and envelope equation directly below the plots[cite: 1].
+The simulation connects mathematical equations with visual representations, making abstract wave concepts easier to understand.
 
----
+## ✨ Features
 
-## Physics & Mathematical Model
+- **Adjustable Wave Frequencies:** Independently control the frequencies of two sinusoidal waves.
+- **Adjustable Wave Speed:** Change the propagation speed and observe its effect on wavelength.
+- **Real-Time Wave Visualization:** See both waves plotted against position.
+- **Wave Superposition:** Visualize the resulting wave at a fixed position as a function of time.
+- **Beat Envelope:** Observe the slowly varying amplitude envelope and identify its peaks.
+- **Audio Playback:** Listen to the resulting beats through sound playback.
+- **Audio Frequency Adaptation:** Since low-frequency oscillations are generally inaudible, the simulation uses audible tones while preserving the frequency difference.
+- **Playback Controls:** Pause and resume the simulation.
 
-A traveling wave with frequency $f$ and speed $v$ is modeled as:
+## 📚 The Physics Behind It
 
-$$y(x, t) = \sin(\omega t - kx), \quad \omega = 2\pi f, \quad k = \frac{2\pi}{\lambda}, \quad \lambda = \frac{v}{f}$$
+### 1. Travelling Sinusoidal Waves
 
-For two waves differing only in frequency ($f_1$ and $f_2$):
+A travelling sinusoidal wave can be represented by:
 
-$$y_1(x, t) = \sin\left(2\pi f_1 t - \frac{2\pi f_1 x}{v}\right)$$
+\[
+y(x,t)=\sin(\omega t-kx)
+\]
 
-$$y_2(x, t) = \sin\left(2\pi f_2 t - \frac{2\pi f_2 x}{v}\right)$$
+Where:
 
-At $x = 0$, applying the superposition principle ($y = y_1 + y_2$) and the identity $\sin A + \sin B = 2\cos\left(\frac{A - B}{2}\right)\sin\left(\frac{A + B}{2}\right)$ yields:
+- \( \omega=2\pi f \) is the angular frequency.
+- \( k=2\pi/\lambda \) is the wave number.
+- \( \lambda=v/f \) is the wavelength.
+- \( v \) is the wave propagation speed.
 
-$$y(0, t) = 2\cos\big(\pi (f_1 - f_2) t\big) \cdot \sin(2\pi f_{\text{avg}} t), \quad f_{\text{avg}} = \frac{f_1 + f_2}{2}$$
+### 2. Superposition of Two Waves
 
-- **Slowly varying amplitude envelope (dashed curve):**
-  $$A(t) = 2\big|\cos\big(\pi(f_1 - f_2)t\big)\big|$$
-- **Beat frequency and beat period:**
-  $$f_{\text{beat}} = |f_1 - f_2|, \quad T_{\text{beat}} = \frac{1}{|f_1 - f_2|}$$
+When two waves with slightly different frequencies meet at the same point, their displacements add according to the superposition principle:
 
----
+\[
+y=y_1+y_2
+\]
 
-## Tech Stack
+At \(x=0\):
 
-- **HTML5** — Semantic structure and mathematical notation layout
-- **CSS3** — Clean card-based responsive UI
-- **Vanilla JavaScript (ES6+)** — Real-time physics calculations, animation loop, and Web Audio synthesis
-- **HTML5 Canvas API** — High-DPI waveform and envelope rendering
+\[
+y=\sin(2\pi f_1t)+\sin(2\pi f_2t)
+\]
 
----
+Using the trigonometric identity:
 
-## Getting Started
+\[
+\sin A+\sin B=
+2\sin\left(\frac{A+B}{2}\right)
+\cos\left(\frac{A-B}{2}\right)
+\]
 
-No build tools, package managers, or external dependencies are required.
+We obtain:
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/MichealMoris/wave-beats-simulator.git](https://github.com/MichealMoris/wave-beats-simulator.git)
-   cd wave-beats-simulator
+\[
+y=2\cos(\pi(f_1-f_2)t)
+\sin(2\pi f_{\text{avg}}t)
+\]
+
+Where:
+
+\[
+f_{\text{avg}}=\frac{f_1+f_2}{2}
+\]
+
+This equation shows that the resulting wave consists of a rapidly oscillating sinusoidal wave multiplied by a slowly varying amplitude.
+
+### 3. Beat Frequency
+
+The amplitude periodically increases and decreases, producing the phenomenon known as **beats**.
+
+The beat frequency is:
+
+\[
+\boxed{f_{\text{beat}}=|f_1-f_2|}
+\]
+
+The time between successive maximum-amplitude peaks is the beat period:
+
+\[
+\boxed{T_{\text{beat}}=\frac{1}{|f_1-f_2|}}
+\]
+
+### 4. Understanding the Beat Envelope
+
+The amplitude envelope is:
+
+\[
+A(t)=2|\cos(\pi(f_1-f_2)t)|
+\]
+
+It represents the changing maximum amplitude of the resulting wave.
+
+When the two frequencies are equal:
+
+\[
+f_1=f_2
+\]
+
+Therefore:
+
+\[
+f_{\text{beat}}=0
+\]
+
+And no periodic beats occur.
+
+## 🧪 Example
+
+Consider two waves with the following frequencies:
+
+\[
+f_1=20\text{ Hz},\qquad f_2=24\text{ Hz}
+\]
+
+The beat frequency is:
+
+\[
+f_{\text{beat}}=|24-20|=4\text{ Hz}
+\]
+
+The beat period is:
+
+\[
+T_{\text{beat}}=\frac{1}{4}=0.25\text{ s}
+\]
+
+Therefore, the amplitude envelope reaches its maximum four times per second.
+
+## 🎓 Educational Purpose
+
+This project aims to bridge the gap between theoretical physics and practical visualization by allowing students to:
+
+- Understand the superposition principle.
+- Distinguish between individual waves and their resultant wave.
+- Visualize constructive and destructive interference.
+- Understand the relationship between frequency difference and beat frequency.
+- Connect mathematical equations with graphical representations.
+- Explore how changing wave parameters affects the resulting motion.
+
+## 👨‍💻 Author
+
+**Michelle Moris**
+
+Engineering Student – Faculty of Engineering, Ain Shams University.
+
+## 👩‍🏫 Supervision
+
+**Dr. Salwa Eltaweel**
+
+## 📄 License
+
+This project is intended for educational purposes. You are welcome to explore and learn from it.
