@@ -27,57 +27,80 @@ The simulation connects mathematical equations with visual representations, maki
 - **Audio Frequency Adaptation:** Since low-frequency oscillations are generally inaudible, the simulation uses audible tones while preserving the frequency difference.
 - **Playback Controls:** Pause and resume the simulation.
 
+## 🛠️ Technologies Used
+
+The project was developed using the following web technologies:
+
+| Technology | Purpose |
+|---|---|
+| **HTML5** | Structuring the web application and its interface. |
+| **CSS3** | Styling, layout, responsiveness, and visual design. |
+| **JavaScript (JS)** | Implementing simulation logic, mathematical calculations, and interactive controls. |
+| **HTML Canvas API** | Rendering the waves, superposition graph, and beat envelope dynamically. |
+
 ## 📚 The Physics Behind It
 
 ### 1. Travelling Sinusoidal Waves
 
 A travelling sinusoidal wave can be represented by:
 
-\[
+$$
 y(x,t)=\sin(\omega t-kx)
-\]
+$$
 
 Where:
 
-- \( \omega=2\pi f \) is the angular frequency.
-- \( k=2\pi/\lambda \) is the wave number.
-- \( \lambda=v/f \) is the wavelength.
-- \( v \) is the wave propagation speed.
+- $\omega=2\pi f$ is the angular frequency.
+- $k=\frac{2\pi}{\lambda}$ is the wave number.
+- $\lambda=\frac{v}{f}$ is the wavelength.
+- $v$ is the wave propagation speed.
 
 ### 2. Superposition of Two Waves
 
-When two waves with slightly different frequencies meet at the same point, their displacements add according to the superposition principle:
+According to the superposition principle, when two waves meet at the same point, their displacements add:
 
-\[
+$$
 y=y_1+y_2
-\]
+$$
 
-At \(x=0\):
+At $x=0$, the two waves are:
 
-\[
+$$
+y_1=\sin(2\pi f_1t)
+$$
+
+$$
+y_2=\sin(2\pi f_2t)
+$$
+
+Therefore:
+
+$$
 y=\sin(2\pi f_1t)+\sin(2\pi f_2t)
-\]
+$$
 
 Using the trigonometric identity:
 
-\[
+$$
 \sin A+\sin B=
 2\sin\left(\frac{A+B}{2}\right)
 \cos\left(\frac{A-B}{2}\right)
-\]
+$$
 
 We obtain:
 
-\[
-y=2\cos(\pi(f_1-f_2)t)
-\sin(2\pi f_{\text{avg}}t)
-\]
+$$
+\boxed{
+y=2\cos\left(\pi(f_1-f_2)t\right)
+\sin\left(2\pi f_{\text{avg}}t\right)
+}
+$$
 
-Where:
+Where the average frequency is:
 
-\[
+$$
 f_{\text{avg}}=\frac{f_1+f_2}{2}
-\]
+$$
 
 This equation shows that the resulting wave consists of a rapidly oscillating sinusoidal wave multiplied by a slowly varying amplitude.
 
@@ -87,59 +110,59 @@ The amplitude periodically increases and decreases, producing the phenomenon kno
 
 The beat frequency is:
 
-\[
+$$
 \boxed{f_{\text{beat}}=|f_1-f_2|}
-\]
+$$
 
 The time between successive maximum-amplitude peaks is the beat period:
 
-\[
+$$
 \boxed{T_{\text{beat}}=\frac{1}{|f_1-f_2|}}
-\]
+$$
 
 ### 4. Understanding the Beat Envelope
 
 The amplitude envelope is:
 
-\[
-A(t)=2|\cos(\pi(f_1-f_2)t)|
-\]
+$$
+A(t)=2\left|\cos\left(\pi(f_1-f_2)t\right)\right|
+$$
 
 It represents the changing maximum amplitude of the resulting wave.
 
 When the two frequencies are equal:
 
-\[
+$$
 f_1=f_2
-\]
+$$
 
 Therefore:
 
-\[
-f_{\text{beat}}=0
-\]
+$$
+f_{\text{beat}}=|f_1-f_2|=0
+$$
 
-And no periodic beats occur.
+No periodic beats occur.
 
 ## 🧪 Example
 
 Consider two waves with the following frequencies:
 
-\[
-f_1=20\text{ Hz},\qquad f_2=24\text{ Hz}
-\]
+$$
+f_1=20\,\text{Hz},\qquad f_2=24\,\text{Hz}
+$$
 
 The beat frequency is:
 
-\[
-f_{\text{beat}}=|24-20|=4\text{ Hz}
-\]
+$$
+f_{\text{beat}}=|24-20|=4\,\text{Hz}
+$$
 
 The beat period is:
 
-\[
-T_{\text{beat}}=\frac{1}{4}=0.25\text{ s}
-\]
+$$
+T_{\text{beat}}=\frac{1}{4}=0.25\,\text{s}
+$$
 
 Therefore, the amplitude envelope reaches its maximum four times per second.
 
