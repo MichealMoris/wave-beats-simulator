@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wave Beats Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="logo.png" alt="University logo" onerror="this.hidden = true">
+    <h1>Wave beats lab</h1>
+    <p class="intro">
+      Set two frequencies. Each wave is drawn against position, and their sum is
+      drawn against time. When the frequencies are close, the sum swells and
+      fades at the beat frequency |f₁ − f₂|.
+    </p>
+
+    <!-- Inputs: each frequency has a number box and a (log-scale) slider -->
+    <section class="controls">
+      <div class="control wave1">
+        <label for="freq1-number">
+          Wave 1 frequency (Hz)
+          <input id="freq1-number" type="number" min="0.1" max="2000" step="any">
+        </label>
+        <input id="freq1-slider" type="range" min="0" max="1000" step="1" aria-label="Wave 1 frequency">
+      </div>
+
+      <div class="control wave2">
+        <label for="freq2-number">
+          Wave 2 frequency (Hz)
+          <input id="freq2-number" type="number" min="0.1" max="2000" step="any">
+        </label>
+        <input id="freq2-slider" type="range" min="0" max="1000" step="1" aria-label="Wave 2 frequency">
+      </div>
+
+      <div class="control">
+        <label for="speed-number">
+          Wave speed (m/s)
+          <input id="speed-number" type="number" min="1" max="100" step="1">
+        </label>
+        <input id="speed-slider" type="range" min="1" max="100" step="1" aria-label="Wave speed">
+      </div>
+    </section>
+
+    <!-- Buttons and live numbers -->
+    <div class="toolbar">
+      <button id="animation-button" type="button">Pause</button>
+      <button id="sound-button" type="button" aria-pressed="false">Play sound</button>
+      <span class="info" id="info-text"></span>
+    </div>
+    <p class="info" id="sound-text"></p>
+
+    <!-- Graphs -->
+    <section class="graph">
+      <h2 class="wave1-title">Wave 1: y vs x (4 wavelengths shown)</h2>
+      <canvas id="wave1-canvas"></canvas>
+    </section>
+
+    <section class="graph">
+      <h2 class="wave2-title">Wave 2: y vs x (4 wavelengths shown)</h2>
+      <canvas id="wave2-canvas"></canvas>
+    </section>
+
+    <section class="graph">
+      <h2 class="sum-title">
+        Superposition at x = 0: y vs t over 1 second
+        (dashed line is the beat envelope; count its peaks)
+      </h2>
+      <canvas id="sum-canvas" class="tall"></canvas>
+      <div class="info" id="band-note"></div>
+    </section>
+
+    <!-- Physics behind the graphs -->
+    <section class="graph physics">
+      <h2>The physics behind it</h2>
+
+      <p>A travelling wave with frequency f and speed v has angular frequency ω, wave number k and wavelength λ:</p>
+      <p class="equation">y(x, t) = sin(ωt − kx), &nbsp; ω = 2πf, &nbsp; k = 2π/λ, &nbsp; λ = v/f</p>
+
+      <p>Wave 1 and wave 2 (the two y vs x graphs) differ only in their frequency:</p>
+      <p class="equation">y₁ = sin(2πf₁t − 2πf₁x/v) &nbsp;&nbsp; y₂ = sin(2πf₂t − 2πf₂x/v)</p>
+
+      <p>At x = 0 the two waves reach the same point and add up (superposition principle):</p>
+      <p class="equation">y = y₁ + y₂ = sin(2πf₁t) + sin(2πf₂t)</p>
+
+      <p>Using the identity sin A + sin B = 2 sin((A + B)/2) cos((A − B)/2):</p>
+      <p class="equation">y = 2 cos(π(f₁ − f₂)t) · sin(2πf<sub>avg</sub>t), &nbsp; f<sub>avg</sub> = (f₁ + f₂)/2</p>
+
+      <p>The fast wave sin(2πf<sub>avg</sub>t) is multiplied by a slowly changing amplitude, the envelope (the dashed line):</p>
+      <p class="equation">A(t) = 2|cos(π(f₁ − f₂)t)|</p>
+
+      <p>The envelope reaches its maximum each time π|f₁ − f₂|t is a multiple of π, so the loudness swells once every 1/|f₁ − f₂| seconds:</p>
+      <p class="equation">f<sub>beat</sub> = |f₁ − f₂| &nbsp;&nbsp; T<sub>beat</sub> = 1/|f₁ − f₂|</p>
+
+      <p class="note">
+        Example: 5 Hz and 8 Hz give f<sub>beat</sub> = 3 Hz, so you count 3 envelope peaks in the 1-second graph.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Under Supervision of Dr. Salwa Eltaweel,
+    Made by <a href="https://www.linkedin.com/in/michealmoris1" target="_blank" rel="noopener">Michelle Moris</a>
+  </footer>
+</body>
+</html>
